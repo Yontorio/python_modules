@@ -93,6 +93,7 @@ if __name__ == "__main__":
 
     def create_unstable_spell() -> Callable:
         attempts = 0
+
         @retry_spell(max_attempts=3)
         def unstable_spell() -> str:
             nonlocal attempts
