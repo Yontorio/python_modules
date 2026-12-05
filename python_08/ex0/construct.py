@@ -13,7 +13,7 @@ def print_package_paths(label: str, paths: list[str]) -> None:
 
 def main() -> None:
     is_venv: bool = sys.prefix != sys.base_prefix
-    
+
     if is_venv:
         env_name: str = os.path.basename(os.path.normpath(sys.prefix))
 

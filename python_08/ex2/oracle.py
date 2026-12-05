@@ -55,9 +55,14 @@ def display_configuration(configuration: dict[str, str]) -> None:
 
     if mode == "development":
         print("\nDevelopment mode: detailed configuration enabled.")
-        print(f"Database URL: {configuration['DATABASE_URL'] or 'not configured'}")
-        print(f"API Key: {'configured (hidden)' if configuration['API_KEY'] else 'missing'}")
-        print(f"Zion Endpoint: {configuration['ZION_ENDPOINT'] or 'not configured'}")
+        print("Database URL: "
+              f"{configuration['DATABASE_URL'] or 'not configured'}")
+        api_key_status = (
+            "configured (hidden)" if configuration['API_KEY'] else "missing"
+        )
+        print(f"API Key: {api_key_status}")
+        print("Zion Endpoint: "
+              f"{configuration['ZION_ENDPOINT'] or 'not configured'}")
     else:
         print("\nProduction mode: sensitive configuration hidden.")
         print("Database URL: hidden")
